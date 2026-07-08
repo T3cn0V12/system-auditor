@@ -16,7 +16,13 @@ do
 			echo "Archivo Blindado correctamente:"
 			ls -l $i
 			LoadAndClear
+		else:
+			echo "Todo seguro por ahora..."
+			LoadAndClear
 		fi
+	else
+		echo "No se encontro ningun archivo .sh"
+		break
 	fi
 done
 }
@@ -36,14 +42,15 @@ fi
 
 while true
 do
-	ModuloRespaldos
-	DetectorExpuestos
-	LoadAndClear
-	echo "Todo seguro por ahora..."
-	LoadAndClear
-        read -p "Escriba salir si desea irse..." entrada
-        if [ "$entrada" = "salir" ]; then
+
+	read -p "Elija una opcion: a)Detectar archivos expuestos, b)Realizar respaldo de carpeta, c)Salir del programa:" entrada
+	if [ "$entrada" = "a" ]; then
+		DetectorExpuestos
+	elif [ "$entrada" = "b" ]; then
+                ModuloRespaldos
+        elif [ "$entrada" = "c" ]; then
+		echo "Programa terminado!"
                 break
         fi 
-
+	LoadAndClear
 done
