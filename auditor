@@ -16,13 +16,10 @@ do
 			echo "Archivo Blindado correctamente:"
 			ls -l $i
 			LoadAndClear
-		else:
+		else
 			echo "Todo seguro por ahora..."
 			LoadAndClear
 		fi
-	else
-		echo "No se encontro ningun archivo .sh"
-		break
 	fi
 done
 }
@@ -32,9 +29,9 @@ read -p "Ingrese el nombre de la carpeta a respaldar: " carpeta
 
 if [ -d $carpeta ]; then
 	cp -r $carpeta ./Respaldo$carpeta
-	chmod 400 Respaldo$carpeta
+	chmod 500 ./Respaldo$carpeta
 	echo "La carpeta $carpeta, ha sido respaldad correctamente!"
-else 
+else
 	echo "La carpeta no existe."
 fi
 
