@@ -22,11 +22,21 @@ done
 }
 
 ModuloRespaldos(){
-echo "hola"
+read -p "Ingrese el nombre de la carpeta a respaldar: " carpeta
+
+if [ -d $carpeta ]; then
+	cp -r $carpeta ./Respaldo$carpeta
+	chmod 400 Respaldo$carpeta
+	echo "La carpeta $carpeta, ha sido respaldad correctamente!"
+else 
+	echo "La carpeta no existe."
+fi
+
 }
 
 while true
 do
+	ModuloRespaldos
 	DetectorExpuestos
 	LoadAndClear
 	echo "Todo seguro por ahora..."
