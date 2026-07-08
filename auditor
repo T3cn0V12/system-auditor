@@ -6,20 +6,23 @@ LoadAndClear(){
 }
 
 DetectorExpuestos(){
-for i in *:
-	if [[ "$i" = *.sh ]]; then
-		if [ chmod g-rwx $i && chmod o-rwx ]; then
+for i in *
+do
+	if [[ "$i" == *.sh ]]; then
+		if [ "$(stat -c "%a" "$i")" != 600 ]; then
 			echo "ALERTA, $i es un archivo expuesto realizando modificaciones inmediatas..."
 			LoadAndClear
 			chmod 600 $i
 			echo "Archivo Blindado correctamente:"
 			ls -l $i
+			LoadAndClear
 		fi
 	fi
+done
 }
 
 ModuloRespaldos(){
-
+echo "hola"
 }
 
 while true
